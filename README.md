@@ -1,234 +1,266 @@
-> **🚀 Don't want to self-host?** [Join the waitlist for our fully managed solution →](https://mcpengage.com/basecamp)
-> 
-> Zero setup. Zero maintenance. Just connect and automate.
+# Basecamp MCP Server
 
----
+A comprehensive Model Context Protocol (MCP) server for Basecamp 4 API integration.
 
-# 📊 Basecamp MCP Server — 2026 Complete Version
+## Features
 
-## 💡 What This Unlocks
+- **Complete API Coverage**: 50+ tools covering all major Basecamp 4 API endpoints
+- **Rich UI Components**: 18 React MCP apps for visualizing and managing Basecamp data
+- **Robust Client**: OAuth2 authentication, automatic pagination, and comprehensive error handling
+- **Type-Safe**: Full TypeScript implementation with detailed type definitions
 
-**This MCP server gives AI direct access to your Basecamp workspace.** Instead of manually clicking through projects and to-dos, you just *tell* the AI what you need.
-
-### 🎯 Team Collaboration Power Moves
-
-The AI can directly control your Basecamp account with natural language:
-
-1. **Project Intelligence** — "Show me all active projects" or "Get full details on the Q1 Launch project including tools and team"
-2. **Smart Task Management** — "List all incomplete to-dos in the Engineering project" or "Create 5 new tasks for the design sprint with due dates"
-3. **Instant Updates** — "Post a message to the Marketing project board about today's campaign results"
-4. **Team Coordination** — "List all team members in the Q2 Planning project" or "Show me who's assigned to incomplete tasks"
-5. **Bulk Operations** — "Mark all overdue to-dos as complete" or "Create to-dos from a list of requirements"
-
-### 🔗 The Real Power: Combining Tools
-
-AI can chain multiple Basecamp operations together:
-
-- Query projects → List to-dos → Identify blockers → Post status update
-- Pull team members → Check task assignments → Balance workload
-- Analyze completed tasks → Generate progress report → Share with stakeholders
-- Create to-dos from meeting notes → Assign team members → Set deadlines
-
-## 📦 What's Inside
-
-**8 powerful API tools** covering core Basecamp operations:
-
-- **Projects**: `list_projects`, `get_project`
-- **To-Dos**: `list_todos`, `create_todo`, `complete_todo`
-- **Messages**: `list_messages`, `create_message`
-- **People**: `list_people`
-
-All with proper error handling, automatic authentication, and TypeScript types.
-
-## 🚀 Quick Start
-
-### Option 1: Claude Desktop (Local)
-
-1. **Clone and build:**
-   ```bash
-   git clone https://github.com/BusyBee3333/Basecamp-MCP-2026-Complete.git
-   cd basecamp-mcp-2026-complete
-   npm install
-   npm run build
-   ```
-
-2. **Get your Basecamp API credentials:**
-   - Go to [Basecamp Launchpad](https://launchpad.37signals.com/integrations)
-   - Create a new OAuth 2.0 app (or use existing)
-   - Complete the OAuth flow to get an access token
-   - Find your Account ID in your Basecamp URL: `https://3.basecamp.com/{ACCOUNT_ID}/`
-
-3. **Configure Claude Desktop:**
-   
-   On macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-   
-   On Windows: `%APPDATA%\Claude\claude_desktop_config.json`
-
-   ```json
-   {
-     "mcpServers": {
-       "basecamp": {
-         "command": "node",
-         "args": ["/ABSOLUTE/PATH/TO/basecamp-mcp-2026-complete/dist/index.js"],
-         "env": {
-           "BASECAMP_ACCESS_TOKEN": "your-oauth-token-here",
-           "BASECAMP_ACCOUNT_ID": "your-account-id-here",
-           "BASECAMP_APP_IDENTITY": "YourAppName (contact@yourdomain.com)"
-         }
-       }
-     }
-   }
-   ```
-
-4. **Restart Claude Desktop**
-
-### Option 2: Deploy to Railway
-
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template/basecamp-mcp)
-
-1. Click the button above
-2. Set `BASECAMP_ACCESS_TOKEN`, `BASECAMP_ACCOUNT_ID`, and `BASECAMP_APP_IDENTITY` in Railway dashboard
-3. Use the Railway URL as your MCP server endpoint
-
-### Option 3: Docker
+## Installation
 
 ```bash
-docker build -t basecamp-mcp .
-docker run -p 3000:3000 \
-  -e BASECAMP_ACCESS_TOKEN=your-token \
-  -e BASECAMP_ACCOUNT_ID=your-account-id \
-  -e BASECAMP_APP_IDENTITY="MyApp (me@example.com)" \
-  basecamp-mcp
+npm install
+npm run build
 ```
 
-## 🔐 Authentication
+## Configuration
 
-Basecamp uses **OAuth 2.0** authentication with account-specific access tokens.
-
-**Required credentials:**
-- `BASECAMP_ACCESS_TOKEN` — OAuth 2.0 access token from Basecamp Launchpad
-- `BASECAMP_ACCOUNT_ID` — Your account ID (from URL: `https://3.basecamp.com/{ACCOUNT_ID}/`)
-- `BASECAMP_APP_IDENTITY` — User-Agent identifier: `"AppName (contact@email.com)"` (required by Basecamp API)
-
-**Setting up OAuth 2.0:**
-1. Visit [Basecamp Launchpad](https://launchpad.37signals.com/integrations)
-2. Register your application
-3. Complete the OAuth flow to get an access token
-4. Store the token securely (it doesn't expire but can be revoked)
-
-**Official docs:** [Basecamp 4 API Authentication](https://github.com/basecamp/bc3-api/blob/master/sections/authentication.md)
-
-The MCP server handles API routing and authentication headers automatically.
-
-## 🎯 Example Prompts for Claude
-
-Once connected, you can use natural language to manage your projects:
-
-**Project Management:**
-- *"Show me all active projects"*
-- *"Get details for the Q1 Launch project including all tools and team members"*
-- *"List archived projects from last year"*
-
-**Task Management:**
-- *"Show me all incomplete to-dos in the Engineering project"*
-- *"Create a new to-do: 'Review design mockups' in the Design to-do list, assign to Sarah, due Friday"*
-- *"Mark to-do #12345 as complete"*
-- *"List all overdue tasks across all projects"*
-
-**Team Communication:**
-- *"Post a message to the Marketing project board: 'Campaign launched successfully, tracking metrics'"*
-- *"List recent messages in the Product Development project"*
-- *"Create an announcement about tomorrow's team meeting"*
-
-**Team Coordination:**
-- *"Show me all people in the Q2 Planning project"*
-- *"List all team members across the account"*
-- *"Find who's assigned to incomplete tasks in Engineering"*
-
-**Bulk Operations:**
-- *"Create 10 to-dos from this requirements list and assign them to different team members"*
-- *"Generate a project status report by pulling all completed tasks from last week"*
-
-**Combined Operations:**
-- *"Check all projects → identify incomplete to-dos → post a summary message to each project"*
-- *"Pull team members → analyze task distribution → suggest workload rebalancing"*
-
-## 🛠️ Development
-
-### Prerequisites
-- Node.js 18+
-- npm or yarn
-- Basecamp 4 account with API access
-
-### Setup
+Set the following environment variables:
 
 ```bash
-git clone https://github.com/BusyBee3333/Basecamp-MCP-2026-Complete.git
-cd basecamp-mcp-2026-complete
-npm install
-cp .env.example .env
-# Edit .env with your Basecamp credentials
-npm run build
+export BASECAMP_ACCOUNT_ID="your-account-id"
+export BASECAMP_ACCESS_TOKEN="your-oauth-token"
+export BASECAMP_USER_AGENT="YourApp (your-email@example.com)"  # Optional
+```
+
+### Getting Your Credentials
+
+1. **Account ID**: Found in your Basecamp URL: `https://3.basecamp.com/{ACCOUNT_ID}/`
+2. **Access Token**: Create an OAuth2 application at https://launchpad.37signals.com/integrations
+   - Follow Basecamp's OAuth flow to get an access token
+   - Scopes required: Full access to projects, todos, messages, etc.
+
+## Usage
+
+### As MCP Server
+
+Add to your MCP client configuration:
+
+```json
+{
+  "mcpServers": {
+    "basecamp": {
+      "command": "node",
+      "args": ["/path/to/basecamp-mcp/dist/main.js"],
+      "env": {
+        "BASECAMP_ACCOUNT_ID": "your-account-id",
+        "BASECAMP_ACCESS_TOKEN": "your-token"
+      }
+    }
+  }
+}
+```
+
+### Standalone
+
+```bash
 npm start
 ```
 
-### Testing
+## Available Tools (50+)
 
-```bash
-npm test                  # Run all tests
-npm run test:watch        # Watch mode
-npm run test:coverage     # Coverage report
+### Projects (7 tools)
+- `basecamp_projects_list` - List all projects
+- `basecamp_project_get` - Get project details
+- `basecamp_project_create` - Create new project
+- `basecamp_project_update` - Update project
+- `basecamp_project_archive` - Archive project
+- `basecamp_project_trash` - Move project to trash
+- `basecamp_project_tools_list` - List project tools (dock)
+
+### Todolists (5 tools)
+- `basecamp_todolists_list` - List todolists in project
+- `basecamp_todolist_get` - Get todolist details
+- `basecamp_todolist_create` - Create new todolist
+- `basecamp_todolist_update` - Update todolist
+- `basecamp_todolist_reorder` - Reorder todolists
+
+### Todos (8 tools)
+- `basecamp_todos_list` - List todos in todolist
+- `basecamp_todo_get` - Get todo details
+- `basecamp_todo_create` - Create new todo
+- `basecamp_todo_update` - Update todo
+- `basecamp_todo_complete` - Mark todo as complete
+- `basecamp_todo_uncomplete` - Mark todo as incomplete
+- `basecamp_todos_reorder` - Reorder todos
+
+### Messages (5 tools)
+- `basecamp_messages_list` - List messages on message board
+- `basecamp_message_get` - Get message details
+- `basecamp_message_create` - Create new message
+- `basecamp_message_update` - Update message
+- `basecamp_message_trash` - Move message to trash
+
+### Comments (4 tools)
+- `basecamp_comments_list` - List comments on recording
+- `basecamp_comment_get` - Get comment details
+- `basecamp_comment_create` - Create new comment
+- `basecamp_comment_update` - Update comment
+
+### Campfire (2 tools)
+- `basecamp_campfire_lines_list` - List recent chat messages
+- `basecamp_campfire_line_create` - Send chat message
+
+### Schedules (5 tools)
+- `basecamp_schedules_list` - List schedules in project
+- `basecamp_schedule_entries_list` - List schedule entries
+- `basecamp_schedule_entry_get` - Get entry details
+- `basecamp_schedule_entry_create` - Create new schedule entry
+- `basecamp_schedule_entry_update` - Update schedule entry
+
+### Documents (4 tools)
+- `basecamp_documents_list` - List documents in vault
+- `basecamp_document_get` - Get document details
+- `basecamp_document_create` - Create new document
+- `basecamp_document_update` - Update document
+
+### Uploads (3 tools)
+- `basecamp_uploads_list` - List uploaded files
+- `basecamp_upload_get` - Get upload details
+- `basecamp_upload_create` - Upload file
+
+### People (6 tools)
+- `basecamp_people_list` - List all people in account
+- `basecamp_person_get` - Get person details
+- `basecamp_project_people_list` - List people in project
+- `basecamp_project_person_add` - Add person to project
+- `basecamp_project_person_remove` - Remove person from project
+- `basecamp_profile_get` - Get current user profile
+
+### Questionnaires (4 tools)
+- `basecamp_questionnaires_list` - List automatic check-ins
+- `basecamp_questionnaire_get` - Get questionnaire details
+- `basecamp_questions_list` - List questions in questionnaire
+- `basecamp_answers_list` - List answers to question
+
+### Webhooks (4 tools)
+- `basecamp_webhooks_list` - List all webhooks
+- `basecamp_webhook_create` - Create new webhook
+- `basecamp_webhook_update` - Update webhook
+- `basecamp_webhook_delete` - Delete webhook
+
+### Recordings (5 tools)
+- `basecamp_recordings_list` - List all recordings (generic content)
+- `basecamp_recording_get` - Get recording details
+- `basecamp_recording_archive` - Archive recording
+- `basecamp_recording_unarchive` - Unarchive recording
+- `basecamp_recording_trash` - Move recording to trash
+
+## MCP Apps (18 React Components)
+
+### Project Management
+- **project-dashboard** - Overview of all projects with filtering
+- **project-detail** - Detailed single project view with dock
+- **project-grid** - Grid view of all projects
+
+### Task Management
+- **todo-board** - Kanban-style todo board
+- **todo-detail** - Detailed todo view with comments
+
+### Communication
+- **message-board** - Message board posts list
+- **message-detail** - Single message with comments
+- **campfire-chat** - Real-time team chat interface
+
+### Planning
+- **schedule-calendar** - Calendar view of schedule entries
+- **project-timeline** - Gantt-style timeline
+
+### Content
+- **document-browser** - Browse and manage documents
+- **file-manager** - File upload management
+
+### People
+- **people-directory** - Team member directory
+
+### Check-ins
+- **checkin-dashboard** - Automatic check-in overview
+- **checkin-responses** - View responses to check-ins
+
+### Insights
+- **activity-feed** - Recent project activity
+- **search-results** - Global search interface
+- **hill-chart** - Visual progress tracking
+
+## Architecture
+
+```
+src/
+├── clients/
+│   └── basecamp.ts          # API client with OAuth2 & pagination
+├── tools/
+│   ├── projects-tools.ts    # Project management tools
+│   ├── todolists-tools.ts   # Todolist tools
+│   ├── todos-tools.ts       # Todo tools
+│   ├── messages-tools.ts    # Message board tools
+│   ├── comments-tools.ts    # Comment tools
+│   ├── campfires-tools.ts   # Chat tools
+│   ├── schedules-tools.ts   # Schedule tools
+│   ├── documents-tools.ts   # Document tools
+│   ├── uploads-tools.ts     # File upload tools
+│   ├── people-tools.ts      # People management tools
+│   ├── questionnaires-tools.ts # Check-in tools
+│   ├── webhooks-tools.ts    # Webhook tools
+│   └── recordings-tools.ts  # Generic recordings tools
+├── types/
+│   └── index.ts             # TypeScript type definitions
+├── ui/
+│   └── react-app/
+│       ├── index.tsx        # App registry
+│       └── apps/            # 18 React MCP apps
+├── server.ts                # MCP server implementation
+└── main.ts                  # Entry point
 ```
 
-## 🐛 Troubleshooting
+## API Reference
 
-### "Authentication failed"
-- Verify your OAuth access token is valid
-- Check that your Account ID matches your Basecamp URL
-- Ensure your token hasn't been revoked (check Launchpad)
+### Basecamp 4 API
 
-### "Missing User-Agent"
-- Basecamp requires a `User-Agent` header in format: `"AppName (contact@email.com)"`
-- Set `BASECAMP_APP_IDENTITY` environment variable with your app details
+- Base URL: `https://3.basecampapi.com/{account_id}/`
+- Authentication: OAuth2 Bearer token
+- Rate limiting: Respected via standard headers
+- User-Agent: Required for all requests
 
-### "Project/To-Do list not found"
-- Use `list_projects` to get valid project IDs
-- Use `get_project` to find to-do list IDs in the project's "dock"
-- IDs are numeric; ensure you're passing numbers, not strings
+### Error Handling
 
-### "Tools not appearing in Claude"
-- Restart Claude Desktop after updating config
-- Check that the path in `claude_desktop_config.json` is absolute
-- Verify the build completed successfully (`dist/index.js` exists)
+The client handles common errors:
+- 401: Invalid/expired token
+- 403: Permission denied
+- 404: Resource not found
+- 429: Rate limit exceeded
+- 500-503: Server errors
 
-## 📖 Resources
+## Development
 
-- [Basecamp 4 API Documentation](https://github.com/basecamp/bc3-api)
-- [Basecamp Launchpad (OAuth Setup)](https://launchpad.37signals.com/integrations)
-- [Authentication Guide](https://github.com/basecamp/bc3-api/blob/master/sections/authentication.md)
-- [MCP Protocol Specification](https://modelcontextprotocol.io/)
-- [Claude Desktop Documentation](https://claude.ai/desktop)
+### Build
 
-## 🤝 Contributing
+```bash
+npm run build
+```
 
-Contributions are welcome! Please:
+### Watch Mode
 
-1. Fork the repo
-2. Create a feature branch (`git checkout -b feature/amazing-tool`)
-3. Commit your changes (`git commit -m 'Add amazing tool'`)
-4. Push to the branch (`git push origin feature/amazing-tool`)
-5. Open a Pull Request
+```bash
+npm run dev
+```
 
-## 📄 License
+## License
 
-MIT License - see [LICENSE](LICENSE) for details
+MIT
 
-## 🙏 Credits
+## Contributing
 
-Built by [MCPEngage](https://mcpengage.com) — AI infrastructure for business software.
+Contributions welcome! Please ensure:
+- All tools have proper input validation
+- TypeScript types are comprehensive
+- Error handling is consistent
+- MCP apps are self-contained
 
-Want more MCP servers? Check out our [full catalog](https://mcpengage.com) covering 30+ business platforms.
+## Links
 
----
-
-**Questions?** Open an issue or join our [Discord community](https://discord.gg/mcpengage).
+- [Basecamp API Documentation](https://github.com/basecamp/bc3-api)
+- [Model Context Protocol](https://modelcontextprotocol.io)
+- [MCPEngine Repository](https://github.com/BusyBee3333/mcpengine)
